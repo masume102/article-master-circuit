@@ -1,0 +1,13 @@
+# Local working files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.log
+
+# Private credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
