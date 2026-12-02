@@ -1,27 +1,30 @@
 # Original research papers — PDF status
 
-The five selected original journal articles are catalogued as O01–O05 in [../papers.csv](../papers.csv). **At present, this directory does not contain any of the five article PDFs.** It contains this README only. The review PDF is stored separately in `../review_papers/`.
+This directory currently contains **no PDF files**. The five selected original journal articles are catalogued as O01–O05 in [../papers.csv](../papers.csv). The single review PDF is correctly stored separately in [`../review_papers/`](../review_papers/).
 
-## Selected journal articles
+## Selected journal articles and access status
 
-| ID | Article | Publisher record | Full-text / repository status |
+| ID | Article | Publisher record | Current file status |
 |---|---|---|---|
-| O01 | Thermal-aware routing in three-dimensional network on chips with temperature prediction using PCA and ANFIS | [Engineering Applications of Artificial Intelligence](https://doi.org/10.1016/j.engappai.2025.113334) | Publisher record/abstract found. No verified, reusable author manuscript or public full-text PDF located in this check. |
-| O02 | CTWR: A congestion, temperature and wear-aware routing algorithm for partially-connected 3D network-on-chip | [Computers and Electrical Engineering](https://doi.org/10.1016/j.compeleceng.2025.110421) | Publisher page indicates access through an organization. No verified public journal PDF located in this check. |
-| O03 | Multi-objective GA-SA (MOGASA) algorithm for TSV and thermal aware 3D IC floorplanning | [Case Studies in Thermal Engineering](https://doi.org/10.1016/j.csite.2025.106944) | Publisher identifies this as Open Access under a Creative Commons licence. The exact licence and the PDF download itself still need to be verified before copying the file into this public repository. |
-| O04 | TSV-ThermSense: A DTCO framework for in-situ inter-tier thermal sensing in 3D-ICs | [Applied Thermal Engineering](https://doi.org/10.1016/j.applthermaleng.2026.131074) | A 19-page SSRN preprint exists ([SSRN record](https://ssrn.com/abstract=6365319)); it is not the final journal version and is therefore not filed here as the journal article PDF. |
-| O05 | Monolithic three-dimensional integration of silicon transistors | [Nature](https://doi.org/10.1038/s41586-026-10496-6) | Nature marks the article as subscription content. The authors' lab page also states its hosted PDFs are for educational/personal use and subject to publisher copyright; no PDF is copied here. |
+| O01 | Thermal-aware routing in three-dimensional network on chips with temperature prediction using PCA and ANFIS | [Engineering Applications of Artificial Intelligence](https://doi.org/10.1016/j.engappai.2025.113334) | Bibliographic record/abstract found. DBLP classifies access as closed. No legitimate public PDF or author manuscript verified in this check. |
+| O02 | CTWR: A congestion, temperature and wear-aware routing algorithm for partially-connected 3D network-on-chip | [Computers and Electrical Engineering](https://doi.org/10.1016/j.compeleceng.2025.110421) | The ScienceDirect indexed page exposes substantial article text/sections, but a downloadable publisher PDF or a repository copy was not verified. Read online at the publisher. |
+| O03 | Multi-objective GA-SA (MOGASA) algorithm for TSV and thermal aware 3D IC floorplanning | [Case Studies in Thermal Engineering](https://doi.org/10.1016/j.csite.2025.106944) | ScienceDirect labels the article Open Access and says it is under a Creative Commons licence. The exact licence string and a retrievable PDF file were not verified here; therefore no PDF has been copied into this repository yet. |
+| O04 | TSV-ThermSense: A DTCO framework for in-situ inter-tier thermal sensing in 3D-ICs | [Applied Thermal Engineering](https://doi.org/10.1016/j.applthermaleng.2026.131074) | A 19-page SSRN preprint exists ([SSRN record and PDF](https://ssrn.com/abstract=6365319)), posted 7 March 2026. SSRN states “All rights reserved. No reuse allowed without permission.” This is not the final journal version and must not be uploaded to this public repository without permission. |
+| O05 | Monolithic three-dimensional integration of silicon transistors | [Nature](https://doi.org/10.1038/s41586-026-10496-6) | Nature identifies the full article as subscription content. No lawful public author manuscript or open version was verified in this check; no PDF is stored here. |
 
-## Important distinction: journal article vs. preprint
+## Important version and copyright distinctions
 
-O04's SSRN file is a preprint record (posted 7 March 2026), while the selected journal article was published in *Applied Thermal Engineering* in June 2026. Do not silently substitute the preprint PDF for the final journal version. It may be kept in a clearly labelled `preprints/` directory only if its version and sharing terms are checked.
+- A preprint is not automatically interchangeable with the final peer-reviewed journal version. O04's SSRN manuscript is a preprint record; keep it distinct from the June 2026 *Applied Thermal Engineering* publication.
+- An “Open Access” label does not by itself establish the exact redistribution terms. For O03, confirm the specific Creative Commons licence shown with the publisher PDF before depositing a copy.
+- Do not upload subscription PDFs or copies from personal sharing sites to this public repository unless the licence or rights holder expressly permits public redistribution.
+- The review PDF remains under `../review_papers/`; it is not one of the five original-research papers.
 
-## What must happen before this folder is complete
+## What is required to complete this directory
 
-1. Obtain the publisher PDF or an author-accepted manuscript for each paper through a lawful source.
-2. Check the version (published version vs. accepted manuscript vs. preprint) and the licence/rights for repository redistribution.
-3. Add only files whose licence or permission allows public hosting; otherwise keep DOI links and private reading copies outside this public repository.
-4. After the PDFs are available, read the complete papers and update the technical analysis from the actual methods, tables, figures, equations, benchmarks and limitations.
+1. Obtain the publisher PDF or an author-accepted manuscript from a lawful source for each selected article.
+2. Check the version and rights for each file.
+3. Put only files that may legally be redistributed in this public repository. Where that is not permitted, retain the DOI/publisher link and use a private reading copy.
+4. Once the full texts are available, complete the critical reading using the actual methods, equations, tables, figures, benchmarks, limitations and reproducibility details.
 
 ## Quartile / indexing caution
 
