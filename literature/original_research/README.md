@@ -1,25 +1,30 @@
-# Original research papers — incoming PDF audit
+# Original research papers
 
-This directory is **under review**. It currently contains the following files. The five selected O01–O05 papers in `../papers.csv` are not all present here yet. The review PDF R01 is stored in `../review_papers/`; an identical duplicate is also currently present here and should be removed from this folder after confirmation.
+This folder contains the **five selected original journal research papers** (O01–O05) in the literature register `../papers.csv`. The selection excludes conference proceedings and review articles.
 
-## Current PDF inventory
+## Files currently present
 
-| File | Identified work | Classification | Decision for the five original-research slots |
-|---|---|---|---|
-| `2503.07297v2.pdf` | Cool-3D: An End-to-End Thermal-Aware Framework for Early-Phase Design Space Exploration of Microfluidic-Cooled 3DICs | arXiv v2 manuscript; subsequently published as an original journal article in IEEE JETCAS, vol. 15, no. 4, pp. 659–673 (2025), DOI [10.1109/JETCAS.2025.3590065](https://doi.org/10.1109/JETCAS.2025.3590065) | **Strong candidate.** The stored file is the preprint version, not verified as the final published PDF. Compare with the version of record before final deposit. |
-| `2609.24904v1.pdf` | Toward Multi-kW Power Delivery Methodologies for Advanced 3D Heterogeneous Integration | arXiv v1; accepted/in press in IEEE Transactions on Components, Packaging and Manufacturing Technology (2026), DOI [10.1109/TCPMT.2026.3736436](https://doi.org/10.1109/TCPMT.2026.3736436). Its abstract describes an overview of methodologies/open problems rather than a new experimental or algorithmic contribution. | **Do not count as original research** for the five slots; classify as review/overview or background, pending inspection of the full article. |
-| `s41598-025-96335-6.pdf` | Reinforcement learning-driven task migration for effective temperature management in 3D NoC systems | Original open-access journal research article, *Scientific Reports* 15, 11933 (2025), DOI [10.1038/s41598-025-96335-6](https://doi.org/10.1038/s41598-025-96335-6) | **Valid original-research candidate.** Highly relevant to runtime thermal management in 3D NoC; overlaps thematically with O01/O02 and should be compared before choosing. |
-| `44172_2026_Article_590.pdf` | Springer article file previously identified in this project as a thermal-management review | Review article, not original research | **Exclude from the five original-research slots.** Keep only if deliberately selected as an additional review; verify exact bibliographic metadata before citation. |
-| `A review on monolithic 3D integration_ From bulk semiconductors to low-dimensional materials_compressed.pdf` | R01, the selected Nano Research review | Review Article; exact same PDF is already stored under `../review_papers/` | **Duplicate.** Keep the canonical copy in `../review_papers/`; remove this duplicate from this directory after confirmation. |
+| Local file | Selected paper | Version/status |
+|---|---|---|
+| `Cool-3D_arXiv-v2_author-preprint.pdf` | O04 — Cool-3D, IEEE JETCAS (2025), DOI [10.1109/JETCAS.2025.3590065](https://doi.org/10.1109/JETCAS.2025.3590065) | Full author preprint v2 from arXiv. The journal article is verified, but this file is **not the final IEEE version of record**. |
+| `s41598-025-96335-6.pdf` | O05 — Reinforcement learning-driven task migration..., Scientific Reports 15, 11933 (2025), DOI [10.1038/s41598-025-96335-6](https://doi.org/10.1038/s41598-025-96335-6) | Publisher Open Access PDF; full text is available. |
 
-## Key corrections
+## Selected papers without a local PDF yet
 
-- The presence of a PDF in this directory does not mean it is one of the five selected papers.
-- `2503.07297v2.pdf` is a preprint of a work that later appeared in IEEE JETCAS. It is a strong candidate, but it must be labelled as the preprint version unless the final publisher PDF is obtained.
-- `2609.24904v1.pdf` is associated with an accepted journal article, but the article is an overview of power-delivery methodologies and open problems. Journal publication alone does not make a review/overview an original-research article.
-- `s41598-025-96335-6.pdf` is a genuine original journal research article and should be assessed against O01 and O02.
-- The Springer review and duplicate R01 PDF do not belong in the original-research folder.
+| ID | Article | Why no PDF is stored |
+|---|---|---|
+| O01 | Thermal-aware routing with PCA and ANFIS | Publisher record/abstract found; no verified public full-text copy located. |
+| O02 | CTWR: congestion, temperature and wear-aware routing | Publisher abstract and indexed sections accessible; no verified downloadable journal PDF located. |
+| O03 | MOGASA: TSV- and thermal-aware 3D-IC floorplanning | Publisher identifies it as Open Access under a Creative Commons licence. The direct PDF endpoint could not be retrieved in the current environment; use the [publisher record](https://doi.org/10.1016/j.csite.2025.106944) to download the version of record. |
 
-## Next curation step
+## Reading and copyright notes
 
-Compare the two strong candidates (Cool-3D and the Scientific Reports task-migration article) against O01–O05 using relevance to the course topic, originality, methods, evidence, journal status and category-specific journal quartile. Then retain exactly five original journal research papers and one review in the separate review folder. Do not delete/move user-added PDFs until the user approves the proposed cleanup.
+- The Cool-3D PDF is a preprint version. Cite the published IEEE JETCAS version in academic work and clearly label the local file as a preprint.
+- The Scientific Reports PDF is Open Access and the publisher provides a full-text PDF.
+- Do not replace missing PDFs with unlicensed copies, ResearchGate mirrors, or unrelated preprints.
+- O01 and O02 remain selected based on their close fit to 3D-NoC thermal-aware routing, but their full-text critical reading is pending.
+- Q1 is a journal-level, category-specific metric. Quartile claims remain unverified until checked against the relevant year and category in JCR or SJR.
+
+## Next step
+
+Download O03 from its publisher Open Access page and obtain O01/O02 through institutional access or an author-accepted manuscript with permission. Then read all five full texts and update the technical analysis from their actual methods, equations, tables, figures, benchmarks and limitations.
