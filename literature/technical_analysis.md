@@ -1,286 +1,167 @@
-# تحلیل فنی و مقایسه‌ای مجموعه منتخب 3D-IC
+# Technical screening and analysis — selected 3D-IC papers
 
-> وضعیت این سند: **غربال‌گری و تحلیل اولیه بر پایه رکورد ناشر، چکیده، بخش‌های قابل مشاهده HTML و اطلاعات تکمیلی**. این سند ادعای مطالعه کامل PDF هر پنج مقاله را ندارد. برای تحلیل نهاییِ جدول‌ها، معادلات، نمودارها، تنظیمات آزمایش و محدودیت‌های صریح نویسندگان باید PDF کامل O01 تا O05 بررسی شود. متن کامل O03 و O05 در دسترسی عمومیِ قابل مشاهده این بررسی نبود؛ برای O01، O02 و O04 بخش‌های بیشتری از متن HTML ناشر در دسترس بود.
+> **Status (2 December 2026):** The current shortlist contains five original journal research papers (O01–O05) and one separate review (R01). Two of the five original papers currently have local PDFs in this repository: O04 (Cool-3D author preprint) and O05 (Scientific Reports publisher PDF). O01–O03 have verified publisher records but their PDFs have not yet been obtained. Therefore, this document is a screening/technical synthesis, **not a claim that all five full texts have been read**. Full-text critical reading, exact extraction of tables/figures/equations, and reproducibility assessment remain pending for papers without PDFs.
 
-## 1. معیارهای غربال‌گری
+## 1. Final selection and rationale
 
-1. مقاله باید در مجله علمی منتشر شده باشد؛ مقاله کنفرانسی یا پیش‌چاپِ بدون نسخه ژورنالی پذیرفته نیست.
-2. نوع مقاله باید Original Research / Research Article / Article باشد؛ Review جداگانه نگهداری می‌شود.
-3. DOI، عنوان، نویسندگان، سال و نوع مقاله باید با رکورد ناشر تطبیق داده شوند.
-4. Q1 ویژگی مجله و دسته موضوعی آن است، نه ویژگی مستقل مقاله. رتبه دسته‌ای که برای هر ژورنال گزارش می‌شود باید کنار Q1 درج شود.
-5. ارزیابی علمی باید روش، داده/Benchmark، خط مبنا، معیارهای ارزیابی، هزینه پیاده‌سازی، بازتولیدپذیری و محدودیت‌ها را از هم جدا کند.
+The selected set aims to cover complementary layers of advanced 3D integrated-circuit design: predictive thermal routing, TSV-aware routing reliability, physical floorplanning, early-stage thermal design-space exploration with microfluidic cooling, and runtime task migration using reinforcement learning.
 
-## 2. O01 — Thermal-aware routing in three-dimensional network on chips with temperature prediction using PCA and ANFIS
+| ID | Paper | Main layer / topic | PDF in repository |
+|---|---|---|---|
+| O01 | Thermal-aware routing in 3D NoCs using PCA and ANFIS | Thermal prediction + NoC routing | No |
+| O02 | CTWR: congestion, temperature and wear-aware routing | NoC routing + TSV/link reliability | No |
+| O03 | MOGASA: TSV- and thermal-aware 3D-IC floorplanning | Physical design / floorplanning | No; publisher labels Open Access |
+| O04 | Cool-3D: thermal-aware design-space exploration for microfluidic-cooled 3DICs | Early design exploration + cooling | Yes; arXiv author preprint v2, not IEEE version of record |
+| O05 | Reinforcement learning-driven task migration for temperature management in 3D NoC | Runtime thermal management / RL | Yes; publisher Open Access PDF |
 
-- **ژورنال/سال:** Engineering Applications of Artificial Intelligence, 164 Part B, 113334 (2026)
-- **DOI:** https://doi.org/10.1016/j.engappai.2025.113334
-- **نوع:** مقاله پژوهشی ژورنالی؛ در رکورد ناشر مقاله در یک Special Issue درباره AI-driven CPS قرار دارد، اما خود مقاله Research Article است و Proceedings نیست.
-- **نویسندگان:** Erfan Khedersolh, Majid Nezarat, Hadishahriar Shahhoseini, Mohammad Reza Mosavi.
+## 2. O01 — Thermal-aware routing with PCA and ANFIS
 
-### مسئله
-مسیریابی حرارت‌محور در 3D NoC به تخمین دمای آینده گره‌ها/روترها وابسته است. روش‌های پیش‌بینی ممکن است هزینه محاسباتی، تأخیر و انرژی اضافه کنند؛ بنابراین پیش‌بینی باید هم دقیق و هم سبک باشد.
+**Journal:** Engineering Applications of Artificial Intelligence, 164 Part B, 113334 (2026)  
+**DOI:** https://doi.org/10.1016/j.engappai.2025.113334
 
-### ایده و روش
-1. داده‌های روتر شامل مکان، آمار بسته‌ها و تاریخچه حرارتی دریافت می‌شود.
-2. داده‌ها نرمال‌سازی می‌شوند.
-3. PCA ابعاد ورودی را کاهش می‌دهد.
-4. ANFIS دمای روتر را تخمین می‌زند.
-5. الگوریتم ژنتیک چندهدفه، مصالحه دقت و پیچیدگی مدل را تنظیم می‌کند.
-6. پیش‌بینی دما به الگوریتم مسیریابی داده می‌شود تا مسیر بر اساس وضعیت حرارتی آینده انتخاب شود.
+### Problem and method
+The work addresses temperature-aware packet routing in 3D Networks-on-Chip. Its central idea is to predict router temperatures using dimensionality reduction (PCA) and an adaptive neuro-fuzzy inference system (ANFIS), then feed thermal predictions into routing decisions. A multi-objective genetic algorithm is reported for balancing prediction quality and model complexity.
 
-### ارزیابی گزارش‌شده
-- MAE گزارش‌شده: 0.0022.
-- زمان استنتاج متوسط: 1.086 میکروثانیه.
-- اندازه مدل: کمتر از 1.94 KB.
-- شبیه‌ساز: AccessNoxim.
-- مقایسه پیش‌بینی با Decision Tree، ANN و LSTM و گزارش ablation برای PCA.
-- بهبود گزارش‌شده: بیش از 50% در average delay و بیش از 31% در thermal uniformity نسبت به روش‌های مقایسه‌شده.
+### Reported evidence from publisher metadata/abstract
+The previously indexed abstract reports MAE 0.0022, mean inference time 1.086 μs, model size below 1.94 KB, and evaluation using AccessNoxim. It also reports improvements in average delay and thermal uniformity against selected baselines.
 
-### ارزش علمی
-- اتصال مستقیم ML سبک به تصمیم مسیریابی در 3D NoC.
-- ارزیابی هم‌زمان کیفیت پیش‌بینی و هزینه استنتاج.
-- برای موضوع thermal-aware architecture و runtime management مفید است.
+### Critical questions for full-text reading
+- What is the target temperature scale and normalization behind MAE=0.0022?
+- How are training, validation and test samples separated over time and across workloads?
+- What are the network sizes, traffic patterns, prediction horizons and update periods?
+- Are area, power, memory, communication overhead and router integration cost measured?
+- Are the reported delay/thermal-uniformity gains consistent across all traffic patterns and topologies?
 
-### نقد و مواردی که باید در PDF کامل راستی‌آزمایی شوند
-- MAE=0.0022 بدون دانستن واحد/مقیاس نرمال‌سازی و تعریف دقیق هدف دما قابل تفسیر کامل نیست.
-- باید افق پیش‌بینی، نرخ به‌روزرسانی، مجموعه workloadها و نحوه جداسازی داده train/test بررسی شود؛ جداسازی تصادفی نمونه‌ها ممکن است ارزیابی تعمیم را خوش‌بینانه کند.
-- تأخیر استنتاج به‌تنهایی سربار سخت‌افزاری را نشان نمی‌دهد؛ area، power، حافظه، هزینه ارتباطی و پیاده‌سازی روی router/NoC باید بررسی شود.
-- باید روشن شود بهبود delay و thermal uniformity با چه baselineها، توپولوژی‌ها و بارهای ترافیکی حاصل شده است.
-- ارتباط مقاله با Physical Design در سطح routing معماری NoC است، نه routing فیزیکی سیم‌ها در place-and-route.
+**Preliminary relevance:** high for thermal-aware 3D NoC architecture; not the same as physical wire routing in place-and-route.
 
-**ارزیابی اولیه:** ارتباط بالا با 3D NoC و thermal-aware routing؛ ارتباط متوسط با Physical Design کلاسیک.
+## 3. O02 — CTWR: congestion, temperature and wear-aware routing
 
-## 3. O02 — CTWR: A congestion, temperature and wear-aware routing algorithm for partially-connected 3D network-on-chip
+**Journal:** Computers and Electrical Engineering, 124 Part B, 110421 (2025)  
+**DOI:** https://doi.org/10.1016/j.compeleceng.2025.110421
 
-- **ژورنال/سال:** Computers and Electrical Engineering, 124 Part B, 110421 (May 2025)
-- **DOI:** https://doi.org/10.1016/j.compeleceng.2025.110421
-- **نوع:** Journal Article / Original Research؛ نه مقاله کنفرانسی.
-- **نویسندگان:** Mojtaba Asadboland, Amin Mehranzadeh, Mohammad Mosleh.
+### Problem and method
+This paper studies routing in partially connected 3D NoCs, where vertical links/elevators are constrained. The proposed CTWR routing method combines congestion, temperature and vertical-link wear/lifetime considerations. A fuzzy approach is reported for estimating link lifetime, with local/global network information used in routing.
 
-### مسئله
-در 3D NoC با اتصال عمودی جزئی، مسیرهای بین‌لایه‌ای محدودند. تصمیم مسیریابی باید هم‌زمان ازدحام، hotspot حرارتی و فرسودگی لینک‌های عمودی/TSV را کنترل کند.
+### Reported evidence from indexed publisher sections
+The publisher-indexed material describes evaluation with Access-Noxim/SystemC, including a 7×7×4 topology, wormhole switching and FIFO input buffers. The article reports comparisons against several routing baselines and improvements in packet delay and throughput.
 
-### ایده و روش
-- الگوریتم تطبیقی CTWR برای ترکیب inter-layer و intra-layer routing.
-- استفاده از اطلاعات محلی و سراسری دما و ازدحام.
-- انتخاب elevator/vertical link با توجه به وضعیت لحظه‌ای لینک.
-- برآورد عمر لینک عمودی با یک سیستم فازی که پارامترهایی مانند دما و تنش را لحاظ می‌کند.
+### Critical questions for full-text reading
+- What is the exact lifetime/wear model and how is it calibrated against physical TSV reliability?
+- Are deadlock freedom, starvation, fairness and QoS guarantees established?
+- What are absolute latency and throughput values, not only relative percentage changes?
+- What are the energy, area and power costs of the fuzzy logic and global information?
+- Were all baselines run with identical topologies, traffic and simulation parameters?
 
-### ارزیابی گزارش‌شده
-- شبیه‌ساز: Access-Noxim، پیاده‌سازی مبتنی بر SystemC.
-- توپولوژی گزارش‌شده در بخش ارزیابی: 7×7×4، wormhole switching و FIFO چهار flit برای هر کانال ورودی.
-- مقایسه با ETW، EF، HE و Nezarat.
-- کاهش average packet delay گزارش‌شده نسبت به چهار baseline به‌ترتیب 92.71%، 67.84%، 56.33% و 26.91%.
-- افزایش average throughput به‌ترتیب 9.88%، 4.38%، 2.64% و 1.66%.
-- تحلیل سطح حرارتی تراشه نیز توزیع حرارتی متعادل‌تری گزارش می‌کند.
+**Preliminary relevance:** high for 3D NoC reliability and thermal-aware routing.
 
-### ارزش علمی
-- اضافه‌کردن lifetime/wear لینک عمودی به تصمیم مسیریابی، فراتر از معیارهای صرفاً دما و ازدحام.
-- توجه به توپولوژی partially-connected که از نظر تعداد TSV و محدودیت vertical links مهم است.
-- استفاده از اطلاعات global و local می‌تواند از تمرکز ترافیک روی یک elevator جلوگیری کند.
+## 4. O03 — MOGASA: TSV- and thermal-aware 3D-IC floorplanning
 
-### نقد و مواردی که باید در PDF کامل راستی‌آزمایی شوند
-- درصدهای بسیار بزرگ کاهش delay باید همراه با latency مطلق، بار ترافیکی، اشباع شبکه و شرایط یکسان baseline بررسی شوند.
-- مدل wear/lifetime فازی باید از نظر کالیبراسیون با مدل فیزیکی فرسودگی و داده تجربی ارزیابی شود؛ برآورد عمر در شبیه‌سازی به‌تنهایی اثبات عمر واقعی TSV نیست.
-- deadlock freedom، starvation، fairness و تضمین QoS باید بررسی شوند.
-- انرژی هر بسته، توان router، area اضافه منطق فازی و سربار محاسبه global information باید استخراج شوند.
-- لازم است بررسی شود آیا baselineها با تنظیمات و توپولوژی یکسان اجرا شده‌اند یا خیر.
+**Journal:** Case Studies in Thermal Engineering, 74, 106944 (2025)  
+**DOI:** https://doi.org/10.1016/j.csite.2025.106944
 
-**ارزیابی اولیه:** ارتباط بالا با 3D NoC، مدیریت حرارتی و قابلیت اطمینان؛ ارتباط متوسط با طراحی فیزیکی، چون تمرکز اصلی routing در سطح شبکه است.
+### Problem and method
+The paper considers multi-objective 3D-IC floorplanning where wirelength, TSV count, area and temperature interact. The reported method combines B*-Tree floorplan representation with a global Genetic Algorithm and local Simulated Annealing.
 
-## 4. O03 — Multi-objective GA-SA (MOGASA) algorithm for TSV and thermal aware 3D IC floorplanning
+### Reported evidence from publisher metadata
+The publisher identifies it as an original research article and marks it Open Access under a Creative Commons licence. The indexed summary reports GSRC benchmark evaluation and reductions of 7.9% in wirelength, 2.9% in TSV count and 19.8% in temperature.
 
-- **ژورنال/سال:** Case Studies in Thermal Engineering, 74, 106944 (October 2025)
-- **DOI:** https://doi.org/10.1016/j.csite.2025.106944
-- **نوع:** مقاله پژوهشی Open Access تحت مجوز Creative Commons در صفحه ناشر.
-- **نویسندگان:** J. Shanthi, D. Gracia Nirmala Rani, M. Rajalakshmi, Ayodeji Olalekan Salau.
+### Critical questions for full-text reading
+- What are the exact objective functions, constraints and thermal model?
+- Does “multi-objective” produce a Pareto front or a weighted/scalarized solution?
+- Are results reported per benchmark with variance over random seeds?
+- What is runtime and scalability as block count and tier count increase?
+- Are TSV placement, keep-out zones, congestion and manufacturability constraints represented realistically?
 
-### مسئله
-در floorplanning مدار سه‌بعدی، کاهش wirelength یا area به‌تنهایی ممکن است تعداد TSV و دمای تراشه را بدتر کند. طراحی باید چند معیار متعارض را با هم ببیند.
+**Preliminary relevance:** the most direct physical-design/floorplanning paper in this shortlist. The PDF has not yet been placed in the repository; download the publisher's OA version before claiming full-text review.
 
-### ایده و روش
-- تجزیه مسئله 3D floorplanning به چند مسئله floorplanning دوبعدی لایه‌ای.
-- استفاده از B*-Tree برای نمایش/چیدمان ماژول‌ها در هر لایه.
-- مرحله Global: الگوریتم ژنتیک برای تخصیص ماژول‌ها به لایه‌ها و تمرکز بر تعداد TSV.
-- مرحله Local: الگوریتم Simulated Annealing برای بهبود floorplan هر لایه و کاهش دما.
-- جایابی TSV با هدف حفظ اتصال عمودی و کاهش سطح اشغال‌شده.
+## 5. O04 — Cool-3D: thermal-aware design-space exploration for microfluidic-cooled 3DICs
 
-### ارزیابی گزارش‌شده
-- Benchmark: مدارهای GSRC.
-- کاهش wirelength: 7.9%.
-- کاهش تعداد TSV: 2.9%.
-- کاهش دمای تراشه: 19.8%.
-- داده‌های مقاله بنا بر صفحه ناشر upon request ارائه می‌شود.
+**Journal:** IEEE Journal on Emerging and Selected Topics in Circuits and Systems, 15(4), 659–673 (2025)  
+**DOI:** https://doi.org/10.1109/JETCAS.2025.3590065  
+**Local file:** `Cool-3D_arXiv-v2_author-preprint.pdf`
 
-### ارزش علمی
-- مستقیم‌ترین مقاله این مجموعه برای مفهوم VLSI Physical Design است؛ Floorplanning، layer assignment، B*-Tree و TSV را در یک مسئله بهینه‌سازی قرار می‌دهد.
-- معیارهای فیزیکی و حرارتی را با هم وارد طراحی اولیه می‌کند.
-- برای ساختن baseline الگوریتمی در موضوع thermal-aware 3D-IC floorplanning مناسب است.
+### Problem and method
+Cool-3D targets early/pre-RTL design-space exploration for 3D ICs cooled by embedded microfluidic channels. It combines architecture/performance and thermal/power modeling, reported with tools including gem5, McPAT and HotSpot, to study design decisions before detailed RTL/physical implementation.
 
-### نقد و مواردی که باید در PDF کامل راستی‌آزمایی شوند
-- باید تابع هدف دقیق، وزن‌ها/قیود، روش محاسبه دما و نحوه ترکیب چهار معیار استخراج شود.
-- عنوان multi-objective است؛ باید مشخص شود خروجی واقعاً Pareto front است یا یک راه‌حل بر اساس وزن‌دهی/ترتیب‌دهی اهداف.
-- درصد بهبودها باید برای هر benchmark و نسبت به baseline دقیق گزارش شوند؛ میانگین‌گیری و پراکندگی اهمیت دارد.
-- چون GA و SA پشت سر هم اجرا می‌شوند، باید زمان اجرا، همگرایی، حساسیت به seed و مقیاس‌پذیری بررسی شود.
-- لازم است مشخص شود wirelength و TSVها با قیود واقعی‌تر طراحی و مسیرهای اتصال عمودی سنجیده شده‌اند یا با مدل انتزاعی.
-- گزارش داده «upon request» است؛ بازتولیدپذیری بدون کد/داده عمومی محدودتر است.
+### Why it is included
+It extends the shortlist beyond routing to the interaction between architecture, power, thermal behavior and cooling technology. The work is a journal article, but the local PDF is an arXiv author preprint, not the final IEEE version of record.
 
-**ارزیابی اولیه:** بالاترین ارتباط با VLSI Physical Design در میان پنج مقاله؛ به‌ویژه اگر موضوع درس Floorplanning و 3D-IC باشد.
+### Critical questions for full-text reading
+- Which microfluidic geometry, coolant and boundary conditions are assumed?
+- How are fluidic pressure drop, pumping power, leakage and fabrication constraints modeled?
+- How closely do HotSpot and fluid/thermal models match experimental measurements?
+- What are the runtime and accuracy trade-offs of the design-space exploration?
+- Which conclusions remain valid when moving from early abstraction to detailed physical design?
 
-## 5. O04 — TSV-ThermSense: A DTCO framework for in-situ inter-tier thermal sensing in 3D-ICs
+**Preliminary relevance:** high for thermal-aware 3DIC architecture and cooling co-design. Cite the published IEEE journal record, and label the local copy as a preprint.
 
-- **ژورنال/سال:** Applied Thermal Engineering, 298 Part 2, 131074 (June 2026)
-- **DOI:** https://doi.org/10.1016/j.applthermaleng.2026.131074
-- **نوع:** Research Paper طبق برچسب صریح ناشر.
-- **نویسندگان:** Haoyu Zhang, Wangyong Chen, Weizhi Li, Ziyong Wang, Yaojie Mo, Linlin Cai.
+## 6. O05 — Reinforcement learning-driven task migration for temperature management in 3D NoC
 
-### مسئله
-سنسورهای پیرامونی یا تخمین غیرمستقیم دما ممکن است hotspotهای بین‌لایه‌ای را به‌خوبی مشاهده نکنند. در 3D-IC باید دمای tierها و hotspotها با سربار کم پایش شود.
+**Journal:** Scientific Reports, 15, 11933 (2025)  
+**DOI:** https://doi.org/10.1038/s41598-025-96335-6  
+**Local file:** `s41598-025-96335-6.pdf`
 
-### ایده و روش
-- استفاده مجدد از TSVهای redundant به‌صورت شبکه thermoresistive سری؛ مقاومت وابسته به دما به حسگری تبدیل می‌شود.
-- سطح device: مدل جانشین DNN/response-surface و بهینه‌سازی چندهدفه برای sensitivity، power-temperature coefficient، thermal time constant و hotspot resolvability.
-- سطح system: مدل‌سازی پاسخ حرارتی convolution-based.
-- استفاده از K-means برای شناسایی نواحی حساس به دمای پیک و متوسط و بهینه‌سازی مکان سنسورها با بودجه ثابت.
-- لحاظ‌کردن محدودیت‌های ADC دوازده‌بیتی و نویز خوانش.
+### Problem and method
+The paper addresses thermal management in 3D NoC systems by dynamically migrating tasks using reinforcement learning. The decision must balance temperature reduction against migration and communication overhead.
 
-### ارزیابی گزارش‌شده
-- خطای پایش میانگین دمای بین‌لایه‌ای: حداکثر 0.1 K.
-- خطای دمای پیک: کمتر از 3 K در بدترین حالت گزارش‌شده (2.82 K) و تا 0.0342 K در سناریوهای مناسب.
-- حساسیت بیش از 21 µV/K در یکی از نقاط Pareto.
-- ثابت زمانی پاسخ حدود 0.1 ms در نقطه طراحی سریع.
-- نیاز تعداد TSV به هدف دقت و SNR وابسته است؛ با افزایش SNR هدف از 4 به 8 dB، حداقل TSV لازم از 5 به بیش از 8 می‌رسد.
+### Reported evidence from the article record
+The publisher record identifies this as an original open-access research article. The previously indexed summary reports up to 31% reduction in peak temperature under the evaluated conditions.
 
-### ارزش علمی
-- پیوند طراحی سنسور، خواص TSV، محدودیت خوانش مدار و جایابی در سطح سیستم؛ این همان نوع DTCO میان device/circuit/system است.
-- به‌جای افزودن ساختار جدید، از TSVهای redundant استفاده می‌کند.
-- مسئله observability حرارتی را با بودجه سنسور و دقت واقعی خوانش پیوند می‌دهد.
+### Critical questions for full-text reading
+- What RL algorithm, state/action space, reward and training setup are used?
+- Are training and evaluation workloads separated to test generalization?
+- What is the migration overhead in latency, energy and communication?
+- How does it compare with heuristic, threshold-based and non-RL task-migration baselines?
+- Are stability, oscillation, fairness and thermal constraints guaranteed?
 
-### نقد و مواردی که باید در PDF کامل راستی‌آزمایی شوند
-- باید تفکیک شود کدام نتایج از مدل/شبیه‌سازی‌اند و آیا نمونه فیزیکی ساخته و اندازه‌گیری شده است یا خیر.
-- اعتبار DNN surrogate باید با خطای مدل، داده آموزش و ناحیه اعتبارسنجی مشخص شود.
-- فرضیات مقاومت TSV، تغییرات ساخت، نویز، drift، aging و حساسیت فرایندی باید بررسی شوند.
-- خطای average و peak را نباید با یک عدد واحد مقایسه کرد؛ معیارها و شرایط سناریو متفاوت‌اند.
-- هزینه readout، multiplexing، routing سنسورها و تأثیر بر سیگنال‌های TSV باید استخراج شود.
+**Preliminary relevance:** high for adaptive runtime thermal management in 3D NoCs.
 
-**ارزیابی اولیه:** ارتباط بسیار بالا با thermal-aware 3D-IC و DTCO؛ از نظر floorplanning به‌تنهایی نیست، اما برای thermal sensing و design constraints مهم است.
+## 7. R01 — Review: monolithic 3D integration
 
-## 6. O05 — Monolithic three-dimensional integration of silicon transistors
+**Journal:** Nano Research, 18(3), 94907225 (2025)  
+**DOI:** https://doi.org/10.26599/NR.2025.94907225  
+**Local file:** stored separately in `../review_papers/`
 
-- **ژورنال/سال:** Nature, 654, 652–659 (2026)
-- **DOI:** https://doi.org/10.1038/s41586-026-10496-6
-- **نوع:** Article / Original Research؛ Nature صفحه peer-review و اطلاعات داوری را نیز ارائه می‌کند.
-- **نویسندگان:** Bao Lam, Yung Man Yu, Hyunjun Nam, Hsu-Chih Ni, Shomik Chatterjee, Shaloo Rakheja, Jian-Min Zuo, Qing Cao.
+The publisher explicitly classifies this as a Review Article. It surveys monolithic 3D integration from bulk semiconductors to low-dimensional materials, including 2D materials, CNTs and applications such as logic, memory, sensors and AI. Use it for background and taxonomy, not as one of the five original research papers.
 
-### مسئله
-M3D به ساخت ترانزیستورهای با عملکرد بالا در tierهای بالایی نیاز دارد، اما فرایندهای بالایی باید با thermal budget پایین و سازگار با BEOL انجام شوند. فناوری‌های جایگزین قبلی غالباً عملکرد و قابلیت اطمینان پایین‌تری نسبت به ترانزیستورهای سیلیکونی tier پایین دارند.
+## 8. Cross-paper synthesis and candidate research gaps
 
-### ایده و روش
-- استفاده از silicon nanomembrane تک‌بلوری و بسیار نازک (حداکثر 10 nm).
-- انتقال عمودی با روش roll-transfer printing.
-- ساخت sequential complementary junctionless transistors در چند tier.
-- نگه‌داشتن دمای فرایند در حداکثر 400°C برای سازگاری با thermal budget.
-- ساخت گیت‌های منطقی و SRAM در ساختار سه‌لایه.
+These are **candidate gaps inferred from the current shortlist**, not proof of novelty:
 
-### نتایج گزارش‌شده
-- مقیاس انتقال تا wafer 200 mm (8-inch) در extended data.
-- ثبت بین‌لایه‌ای کمتر از 10 nm.
-- چگالی جریان بیش از 650 µA/µm.
-- ساخت inverter، NAND، NOR و SRAM تا سه tier.
-- مجموعه‌ای از داده‌های یکنواختی wafer و مشخصه ترانزیستور در extended data ارائه شده است.
+1. **Cross-stage thermal co-optimization:** O03 addresses floorplanning, while O01/O02/O05 address runtime routing or task migration. A framework connecting physical placement/TSV choices to runtime thermal control could be studied.
+2. **Cooling-aware runtime control:** O04 studies microfluidic cooling in early design exploration; O01/O02/O05 study thermal response at NoC/runtime level. Their joint optimization is a possible direction.
+3. **Reliability-aware sensing and routing:** O02 considers vertical-link wear, while a sensing/monitoring layer could inform route selection and lifetime-aware control.
+4. **Comparable cost models:** papers report different metrics. A fair comparison should include temperature, delay, throughput, energy, area, TSV count, controller overhead and runtime.
+5. **Reproducibility and generalization:** simulation results should be tested across workloads, topologies, tier counts, process assumptions and independent benchmarks.
 
-### ارزش علمی
-- این مقاله برخلاف چهار مقاله الگوریتمی، یک دستاورد ساخت/فرایند و device-level واقعی برای M3D ارائه می‌کند.
-- محدودیت حرارتی BEOL را به‌صورت مستقیم وارد مسیر ساخت می‌کند.
-- وجود مدارهای منطقی و SRAM چندلایه نشان می‌دهد کار از سطح ماده و ترانزیستور به نمونه مدار رسیده است.
+## 9. Recommended reading order
 
-### نقد و مواردی که باید در PDF کامل راستی‌آزمایی شوند
-- نمونه نمایش‌داده‌شده تا سه tier است؛ مقیاس‌پذیری به تعداد لایه‌های بیشتر و پیچیدگی تجاری باید جداگانه بررسی شود.
-- باید عملکرد، variability، yield، reliability طولانی‌مدت و پایداری interface در stress حرارتی/الکتریکی استخراج شود.
-- مقایسه با فناوری‌های M3D دیگر باید از نظر شرایط اندازه‌گیری و ابعاد دستگاه منصفانه باشد.
-- Nature خود مقاله را به‌عنوان مسیری امیدوارکننده به‌ویژه برای research و low-volume prototyping توصیف می‌کند؛ بنابراین نباید آن را اثبات آمادگی تولید انبوه دانست.
-- این مقاله مستقیماً thermal-aware floorplanning یا thermal routing نیست؛ ارتباط آن با پروژه از مسیر M3D process integration و BEOL thermal budget است.
+For a course centered on advanced high-density ICs and 3D physical design:
+1. O03 — floorplanning and TSV placement;
+2. O04 — architecture/thermal co-design and cooling;
+3. O01 — ML-based temperature prediction and routing;
+4. O02 — congestion/temperature/reliability-aware routing;
+5. O05 — RL-based runtime task migration;
+6. R01 — background review, read alongside the originals.
 
-**ارزیابی اولیه:** بالاترین اعتبار و اهمیت فناوری ساخت در مجموعه؛ اما ارتباطش با الگوریتم‌های thermal-aware design غیرمستقیم‌تر است.
+## 10. Verification and completion checklist
 
-## 7. R01 — A review on monolithic 3D integration: From bulk semiconductors to low-dimensional materials
-
-- **ژورنال/سال:** Nano Research, 18(3), 94907225 (2025)
-- **DOI:** https://doi.org/10.26599/NR.2025.94907225
-- **نوع:** Review Article؛ صفحه SciOpen صریحاً نوع مقاله را Review Article می‌داند.
-- **دسترسی:** Open Access، مجوز CC BY 4.0.
-- **نویسندگان:** Ziying Hu, Hongtao Li, Mingdi Zhang, Zeming Jin, Jixiang Li, Wenku Fu, Yunyun Dai, Yuan Huang, Xia Liu, Yeliang Wang.
-
-### دامنه مرور
-- تحول M3D از نیمه‌رساناهای bulk به مواد کم‌بعد.
-- مواد دوبعدی به‌ویژه TMDCها و CNTها.
-- کاربردها: logic، SRAM، RRAM، sensors، optoelectronics و AI computing.
-- چالش‌های ساخت، مقیاس‌پذیری و مسیرهای آینده.
-
-### نقش این Review در پروژه
-این مقاله نقشه فناوری و واژگان پایه را فراهم می‌کند، اما جایگزین پنج مقاله پژوهشی نیست. برای فصل background باید از آن برای طبقه‌بندی مسیرهای M3D، مزایا/محدودیت‌های مواد و تعیین جایگاه پژوهش استفاده کرد؛ ادعاهای کلیدی آن باید به مقالات اصلی ارجاع داده شوند.
-
-### نقد
-- چون مرور M3D گسترده است، لزوماً تحلیل عمیق الگوریتم‌های floorplanning، NoC routing یا thermal sensing ارائه نمی‌کند.
-- برای شکاف حرارتی/Physical Design باید منابع تخصصی‌تر و مقالات اصلی ارجاع‌شده در Review هم بررسی شوند.
-- برای ارزیابی کامل، PDF ذخیره‌شده در ریپو باید فصل‌به‌فصل خوانده شود؛ این سند فعلاً بر اساس رکورد ناشر و چکیده است.
-
-## 8. مقایسه بین مقاله‌ها
-
-| مقاله | سطح طراحی | مسئله اصلی | روش اصلی | شواهد ارزیابی |
-|---|---|---|---|---|
-| O01 | Architecture / NoC runtime | پیش‌بینی دما و مسیر | PCA + ANFIS + GA | AccessNoxim |
-| O02 | Architecture / NoC runtime | ازدحام، دما و فرسودگی لینک | adaptive routing + fuzzy lifetime | Access-Noxim |
-| O03 | Physical Design | floorplanning، TSV و دما | B*-Tree + GA + SA | GSRC benchmarks |
-| O04 | Device/Circuit/System DTCO | پایش دمای بین‌لایه‌ای | TSV thermoresistor + DNN surrogate + K-means | thermal/power scenarios و readout constraints |
-| O05 | Process / Device / Circuit | ساخت M3D با thermal budget پایین | silicon nanomembrane transfer + junctionless transistors | wafer/device/logic demonstration |
-
-### برداشت مقایسه‌ای
-- O01 و O02 از نظر دامنه هم‌پوشانی دارند: هر دو thermal-aware routing در 3D NoC هستند. تفاوت کلیدی O01 در prediction مبتنی بر ML و O02 در لحاظ‌کردن wear/lifetime لینک عمودی است.
-- O03 تنها مقاله این مجموعه است که مستقیماً floorplanning و physical placement را هدف گرفته است.
-- O04 لایه observability و sensing را اضافه می‌کند؛ بدون سنجش دما، کنترل حرارتی قابل اتکا دشوار است.
-- O05 فناوری پایه ساخت tierهای M3D را پوشش می‌دهد و محدودیت thermal budget فرایند را نشان می‌دهد.
-
-## 9. شکاف‌های پژوهشی مشترک که از این مجموعه قابل استخراج‌اند
-
-این موارد **فرضیه‌های اولیه شکاف پژوهشی** هستند، نه ادعای قطعی novelty؛ برای اثبات novelty باید مرور نظام‌مندتر و جست‌وجوی آثار مشابه انجام شود.
-
-1. **نبود co-optimization بین physical floorplanning و runtime NoC routing:** O03 در مرحله floorplanning و O01/O02 در زمان اجرا کار می‌کنند؛ چارچوبی که تصمیمات این دو مرحله را با هم بهینه کند می‌تواند بررسی شود.
-2. **نبود حلقه بسته بین sensing و control:** O04 دمای بین‌لایه‌ای را مشاهده می‌کند، O01/O02 از داده حرارتی برای routing استفاده می‌کنند؛ اتصال عملی sensor placement/accuracy به thermal-aware routing یک مسیر پژوهشی است.
-3. **هزینه سخت‌افزاری ML و control به اندازه دقت گزارش نشده:** لازم است area، power، latency، memory، router overhead و هزینه readout در یک مدل مشترک گزارش شوند.
-4. **اعتبارسنجی محدود به benchmark/simulation:** نتایج AccessNoxim و GSRC باید در برابر مدل‌های حرارتی/فیزیکی معتبر، workloadهای متنوع و در صورت امکان نمونه سخت‌افزاری سنجیده شوند.
-5. **تعارض منابع TSV:** TSV هم‌زمان interconnect، مسیر حرارتی، عنصر حسگر و منبع هزینه area/strain است. تصمیم مشترک درباره تعداد، مکان و نقش TSVها یک مسئله چندفیزیکی و چندهدفه است.
-6. **تعمیم‌پذیری:** باید بررسی شود روش‌ها با تعداد tier، topology، power map، workload، process node و محدودیت‌های ساخت متفاوت چه رفتاری دارند.
-
-## 10. ارزیابی تناسب مجموعه برای موضوع درس
-
-اگر موضوع درس «مدارهای مجتمع پرتراکم پیشرفته» و تمرکز کلی 3D-IC باشد، این مجموعه تنوع مناسبی در سطوح فناوری، device، circuit، physical design و architecture دارد.
-
-اگر تمرکز مشخص پروژه **thermal-aware VLSI physical design** باشد، اولویت مطالعه پیشنهادی:
-1. O03 — floorplanning
-2. O04 — thermal sensing / DTCO
-3. O01 — predictive thermal routing
-4. O02 — routing with wear-aware TSV selection
-5. O05 — M3D process/device context
-
-O05 از نظر اعتبار و نوآوری فناوری بسیار مهم است، اما برای مسئله الگوریتمی floorplanning/routing نقش زمینه‌ای دارد.
-
-## 11. وضعیت تکمیل
-
-| مورد | وضعیت |
+| Check | Current status |
 |---|---|
-| عنوان، DOI، مجله و سال | کنترل‌شده با رکوردهای ناشر/کتاب‌شناختی |
-| ژورنالی بودن و Original/Review type | کنترل‌شده |
-| Q1 ژورنال | جداگانه در سطح مجله و دسته‌بندی بررسی شود؛ به مقاله نسبت داده نشود |
-| تحلیل روش و نتایج | تحلیل اولیه از چکیده و بخش‌های قابل مشاهده ناشر |
-| جدول‌ها، فرمول‌ها و جزئیات کامل آزمایش | نیازمند PDF کامل |
-| نقد نهایی و بازتولیدپذیری | در انتظار بررسی متن کامل و ضمائم |
+| Five journal research articles selected | Yes, bibliographic records in `papers.csv` |
+| Conference papers excluded | Yes, based on journal publication records |
+| One review kept separately | Yes |
+| PDF files for all five originals | **No — two of five currently stored** |
+| Correct version of every PDF | Cool-3D is a preprint; Scientific Reports is publisher PDF |
+| Full-text reading of all five | **Pending** |
+| Q1 status in exact JCR/SJR category and year | **Pending authoritative verification** |
+| Extracted equations, detailed tables, figures and experimental settings | Pending full-text reading |
 
-## 12. منابع ناشر
+## Publisher records
 
-- O01: https://www.sciencedirect.com/science/article/pii/S0952197625033652
-- O02: https://www.sciencedirect.com/science/article/abs/pii/S0045790625003647
-- O03: https://www.sciencedirect.com/science/article/pii/S2214157X25012043
-- O04: https://www.sciencedirect.com/science/article/pii/S1359431126013827
-- O05: https://www.nature.com/articles/s41586-026-10496-6
-- R01: https://www.sciopen.com/article/10.26599/NR.2025.94907225
+- O01: https://doi.org/10.1016/j.engappai.2025.113334
+- O02: https://doi.org/10.1016/j.compeleceng.2025.110421
+- O03: https://doi.org/10.1016/j.csite.2025.106944
+- O04: https://doi.org/10.1109/JETCAS.2025.3590065
+- O05: https://doi.org/10.1038/s41598-025-96335-6
+- R01: https://doi.org/10.26599/NR.2025.94907225
